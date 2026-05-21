@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gelecek Manifestosu — Nietzsche ve Değer Yaratma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── DESIGN TOKENS — "Twilight at the Peak" ──────── */
+:root {
+  --bg:           #0f0a1f;
+  --bg-2:         #16102a;
+  --bg-3:         #1d1538;
+  --card:         #1a1430;
+  --card-hover:   #221a3e;
+  --parchment:    #f4ecd8;
+  --parchment-2:  #e8dfc6;
+
+  --gold:         #d4a445;
+  --gold-light:   #f0c95a;
+  --gold-dim:     rgba(212,164,69,0.14);
+  --gold-glow:    rgba(212,164,69,0.30);
+
+  --crimson:      #c13a3a;
+  --crimson-dim:  rgba(193,58,58,0.14);
+  --rose:         #e88a8a;
+
+  --violet:       #9c7ad4;
+  --violet-dim:   rgba(156,122,212,0.14);
+  --violet-glow:  rgba(156,122,212,0.20);
+
+  --teal:         #4ec5b4;
+  --teal-dim:     rgba(78,197,180,0.13);
+
+  --ember:        #ff8c42;
+  --ember-dim:    rgba(255,140,66,0.14);
+
+  --text:         #efe6d9;
+  --text-soft:    #b5a98f;
+  --text-muted:   #7a7060;
+  --border:       rgba(212,164,69,0.16);
+  --border-strong:rgba(212,164,69,0.35);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --r:    14px;
+  --r-sm: 8px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  font-size: 16px;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Background atmosphere — peak + cosmos */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 10% 0%, rgba(156,122,212,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 100%, rgba(212,164,69,0.07) 0%, transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(193,58,58,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+body::after {
+  content:'';
+  position:fixed; inset:0; z-index:0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6) 50%, transparent 100%),
+    radial-gradient(1px 1px at 30% 70%, rgba(255,255,255,0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 85% 80%, rgba(255,255,255,0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 50% 10%, rgba(212,164,69,0.6) 50%, transparent 100%),
+    radial-gradient(1px 1px at 20% 50%, rgba(156,122,212,0.5) 50%, transparent 100%);
+  background-size: 220px 220px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* ─── TOP STRIPE ───────────────── */
+.stripe {
+  height: 4px;
+  background: linear-gradient(90deg, var(--violet) 0%, var(--gold) 50%, var(--crimson) 100%);
+  position: relative; z-index: 5;
+}
+
+/* ─── NAV ───────────────── */
+nav {
+  background: rgba(15,10,31,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky; top:0; z-index: 100;
+}
+.nav-brand {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nav-tabs { display:flex; gap: 0.3rem; flex-wrap:wrap; }
+.nav-tab {
+  padding: 0.45rem 0.9rem;
+  border-radius: 20px;
+  border: none; background: transparent;
+  color: var(--text-soft);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+.nav-tab:hover { color: var(--gold-light); background: rgba(255,255,255,0.05); }
+.nav-tab.active { background: var(--gold-dim); color: var(--gold-light); border: 1px solid var(--border-strong); }
+
+.progress-bar { height:2px; background: rgba(212,164,69,0.1); position:sticky; top:60px; z-index: 99; }
+.progress-fill {
+  height:100%;
+  background: linear-gradient(90deg, var(--violet), var(--gold), var(--crimson));
+  transition: width 0.3s;
+  width: 0%;
+}
+
+/* ─── HERO ───────────────── */
+.hero {
+  position: relative;
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(156,122,212,0.18) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-ornament {
+  font-size: 1.2rem;
+  color: var(--gold);
+  letter-spacing: 0.5em;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--violet);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+  position: relative;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 500;
+}
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--text-soft);
+  font-weight: 400;
+  max-width: 740px;
+  margin: 0.8rem auto 2rem;
+  line-height: 1.4;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+.hero-badge {
+  padding: 0.4rem 0.95rem;
+  background: rgba(212,164,69,0.08);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+/* ─── MAIN LAYOUT ───────────────── */
+.main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  margin: 4rem 0;
+  scroll-margin-top: 80px;
+}
+
+.sec-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+.sec-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  opacity: 0.85;
+}
+.sec-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.sec-title em { color: var(--gold); font-weight: 500; }
+.sec-desc {
+  color: var(--text-soft);
+  font-size: 1.02rem;
+  margin-top: 0.6rem;
+  max-width: 720px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ─── CARDS ───────────────── */
+.card {
+  background: linear-gradient(180deg, var(--card), var(--card) 80%, rgba(26,20,48,0.6));
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.75rem;
+  margin: 1.2rem 0;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0; height:1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.5;
+}
+.card:hover {
+  background: var(--card-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold-light);
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+/* ─── ALERTS ───────────────── */
+.alert {
+  padding: 1rem 1.25rem;
+  border-radius: var(--r-sm);
+  margin: 1.25rem 0;
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  font-size: 0.95rem;
+  border-left: 3px solid;
+}
+.alert-icon { font-size: 1.3rem; flex-shrink: 0; }
+.alert.note   { background: var(--violet-dim);  border-left-color: var(--violet); color: var(--text); }
+.alert.warn   { background: var(--ember-dim);   border-left-color: var(--ember);  color: var(--text); }
+.alert.good   { background: var(--teal-dim);    border-left-color: var(--teal);   color: var(--text); }
+.alert.crimson{ background: var(--crimson-dim); border-left-color: var(--crimson);color: var(--text); }
+.alert.gold   { background: var(--gold-dim);    border-left-color: var(--gold);   color: var(--text); }
+.alert p { margin: 0; }
+.alert strong { color: var(--gold-light); }
+
+/* ─── OPENING QUOTE BLOCK ───────────────── */
+.quote-block {
+  background: linear-gradient(135deg, rgba(15,10,31,0.6), rgba(193,58,58,0.05));
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 2.5rem;
+  margin: 2rem 0;
+  text-align: center;
+  position: relative;
+}
+.quote-block::before, .quote-block::after {
+  content: '"';
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--gold);
+  opacity: 0.3;
+  position: absolute;
+  line-height: 1;
+}
+.quote-block::before { top: 0.5rem; left: 1.5rem; }
+.quote-block::after  { bottom: -0.8rem; right: 1.5rem; content: '"'; }
+.quote-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--text);
+  line-height: 1.45;
+  font-weight: 500;
+}
+.quote-attribution {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--gold);
+  margin-top: 1.2rem;
+  letter-spacing: 0.08em;
+}
+
+/* ─── COURSE JOURNEY MAP ───────────────── */
+.journey {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin: 2rem 0;
+  position: relative;
+}
+.journey::before {
+  content:'';
+  position: absolute;
+  top: 22px; left: 5%; right: 5%; height: 2px;
+  background: linear-gradient(90deg, var(--violet), var(--gold), var(--crimson));
+  opacity: 0.4;
+  z-index: 0;
+}
+.journey-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.journey-circle {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--bg-3);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.journey-node.done .journey-circle {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+.journey-node.now .journey-circle {
+  background: var(--crimson);
+  border-color: var(--gold);
+  color: var(--parchment);
+  box-shadow: 0 0 24px var(--gold-glow);
+  animation: pulse 2s ease-in-out infinite;
+}
+.journey-node.next .journey-circle {
+  background: var(--card);
+  border-color: var(--violet);
+  border-style: dashed;
+  color: var(--violet);
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 24px var(--gold-glow); }
+  50% { box-shadow: 0 0 36px var(--gold-glow), 0 0 12px var(--crimson); }
+}
+.journey-label {
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  line-height: 1.3;
+  font-family: var(--font-mono);
+}
+.journey-node.now .journey-label { color: var(--gold-light); font-weight: 600; }
+
+/* ─── NIETZSCHE CONCEPTS — KEYS ───────────────── */
+.keys-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 1.2rem;
+  margin: 1.5rem 0;
+}
+.key-card {
+  background: linear-gradient(180deg, var(--card), rgba(26,20,48,0.4));
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.6rem;
+  position: relative;
+  transition: all 0.3s;
+  overflow: hidden;
+}
+.key-card::before {
+  content:'';
+  position:absolute; top:0; left:0; bottom:0;
+  width:3px;
+  transition: width 0.3s;
+}
+.key-card.k1::before { background: var(--gold); }
+.key-card.k2::before { background: var(--violet); }
+.key-card.k3::before { background: var(--crimson); }
+.key-card.k4::before { background: var(--teal); }
+
+.key-card:hover {
+  background: var(--card-hover);
+  transform: translateY(-3px);
+}
+.key-card:hover::before { width: 6px; }
+
+.key-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 0.85rem;
+  padding-left: 0.4rem;
+}
+.key-symbol {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  width: 48px; height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.key-card.k1 .key-symbol { background: var(--gold-dim); color: var(--gold-light); }
+.key-card.k2 .key-symbol { background: var(--violet-dim); color: var(--violet); }
+.key-card.k3 .key-symbol { background: var(--crimson-dim); color: var(--rose); }
+.key-card.k4 .key-symbol { background: var(--teal-dim); color: var(--teal); }
+
+.key-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.15;
+}
+.key-german {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  margin-top: 0.15rem;
+}
+.key-body {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  padding-left: 0.4rem;
+}
+.key-body p { margin-bottom: 0.7rem; }
+.key-body p:last-child { margin-bottom: 0; }
+.key-body strong { color: var(--gold-light); font-weight: 600; }
+
+.key-warning {
+  margin-top: 0.85rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(193,58,58,0.08);
+  border-left: 2px solid var(--crimson);
+  border-radius: 4px;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+.key-warning strong { color: var(--rose); }
+
+.key-link {
+  margin-top: 0.85rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--gold-dim);
+  border-left: 2px solid var(--gold);
+  border-radius: 4px;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+.key-link strong { color: var(--gold-light); }
+
+/* ─── DEFAULT SETTING CASE ───────────────── */
+.case-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+@media (max-width: 720px) {
+  .case-split { grid-template-columns: 1fr; }
+}
+.case-side {
+  padding: 1.5rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  position: relative;
+}
+.case-side.master { background: var(--gold-dim); border-left: 3px solid var(--gold); }
+.case-side.slave  { background: var(--violet-dim); border-left: 3px solid var(--violet); }
+.case-side-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.case-side.master .case-side-label { color: var(--gold-light); }
+.case-side.slave  .case-side-label { color: var(--violet); }
+.case-side-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--text);
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+.case-side-body { color: var(--text-soft); font-size: 0.93rem; line-height: 1.65; }
+.case-side-body strong { color: var(--text); }
+
+/* ─── STYLE TRANSFER LAB ───────────────── */
+.lab-block {
+  background: linear-gradient(135deg, rgba(15,10,31,0.7), rgba(26,20,48,0.4));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  padding: 2rem;
+  margin: 1.5rem 0;
+}
+.lab-step {
+  display: flex;
+  gap: 1rem;
+  margin: 1.2rem 0;
+  align-items: flex-start;
+}
+.lab-step-num {
+  width: 32px; height: 32px;
+  background: var(--gold-dim);
+  color: var(--gold-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+  border: 1px solid var(--gold);
+}
+.lab-step-content { flex: 1; }
+.lab-step-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--gold-light);
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+.lab-step-desc {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.prompt-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--teal);
+  border-radius: var(--r-sm);
+  padding: 1rem 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--text);
+  margin: 0.85rem 0;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.prompt-box::before {
+  content: 'ÖRNEK PROMPT ↓';
+  display: block;
+  font-size: 0.65rem;
+  color: var(--teal);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+.voices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+.voice {
+  padding: 1rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: rgba(26,20,48,0.5);
+}
+.voice-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--gold-light);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.voice-style {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+.voice-lens {
+  font-size: 0.84rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ─── FINAL ASSIGNMENT ───────────────── */
+.assignment {
+  background:
+    linear-gradient(135deg, rgba(193,58,58,0.08), rgba(212,164,69,0.05));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  padding: 2.25rem;
+  margin: 1.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.assignment::before {
+  content: '★';
+  position: absolute;
+  top: -20px; right: -10px;
+  font-size: 8rem;
+  color: var(--gold);
+  opacity: 0.05;
+  font-family: var(--font-display);
+  pointer-events: none;
+}
+.assignment-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: var(--crimson);
+  color: var(--parchment);
+  padding: 0.35rem 0.8rem;
+  border-radius: 20px;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.85rem;
+}
+.assignment-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+.assignment-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+
+.req-list {
+  list-style: none;
+  margin: 1.2rem 0;
+}
+.req-item {
+  background: rgba(15,10,31,0.5);
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  padding: 1.1rem 1.3rem;
+  margin: 0.7rem 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.8rem;
+  align-items: start;
+}
+.req-content { }
+.req-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text);
+  font-size: 1.08rem;
+  margin-bottom: 0.25rem;
+}
+.req-desc {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.req-weight {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--gold-dim);
+  color: var(--gold-light);
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+}
+
+.deadlines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin: 1.2rem 0 0.5rem;
+}
+.deadline {
+  background: rgba(15,10,31,0.6);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 1rem;
+  text-align: center;
+}
+.deadline-when {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--crimson);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+.deadline-what {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--text);
+  font-weight: 600;
+}
+.deadline-detail {
+  font-size: 0.84rem;
+  color: var(--text-soft);
+  margin-top: 0.3rem;
+}
+
+/* ─── RUBRIC ───────────────── */
+.rubric-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.5rem 0;
+  background: var(--card);
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+.rubric-table th {
+  background: var(--bg-3);
+  color: var(--gold-light);
+  padding: 0.95rem 1rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+.rubric-table td {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid rgba(212,164,69,0.06);
+  color: var(--text-soft);
+  vertical-align: top;
+}
+.rubric-table tr:last-child td { border-bottom: none; }
+.rubric-table tr:hover td { background: rgba(212,164,69,0.04); }
+.rubric-table td:first-child {
+  color: var(--text);
+  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+.rubric-pct {
+  display: inline-block;
+  background: var(--gold-dim);
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+/* ─── TIMELINE (LESSON PLAN) ───────────────── */
+.timeline {
+  margin: 1.5rem 0;
+  position: relative;
+  padding-left: 2rem;
+  border-left: 2px solid var(--border);
+}
+.tl-item {
+  position: relative;
+  padding: 0.8rem 0 1.4rem;
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -2.4rem;
+  top: 1.3rem;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+.tl-time {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+.tl-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.tl-desc {
+  color: var(--text-soft);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+/* ─── SYNTHESIS / RETROSPECTIVE ───────────────── */
+.retrospective {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 2rem;
+  margin: 1.5rem 0;
+}
+.retro-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px dashed rgba(212,164,69,0.1);
+  align-items: start;
+}
+.retro-row:last-child { border-bottom: none; }
+.retro-num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--gold);
+  font-weight: 600;
+  line-height: 1;
+  font-style: italic;
+}
+.retro-text {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.retro-text strong {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+/* ─── INSTRUCTOR NOTE ───────────────── */
+.instructor-note {
+  background: rgba(78,197,180,0.06);
+  border: 1px dashed var(--teal);
+  border-radius: var(--r-sm);
+  padding: 1.2rem 1.4rem;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  font-style: italic;
+}
+.instructor-note::before {
+  content: 'EĞİTİMCİ NOTU';
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--teal);
+  letter-spacing: 0.18em;
+  font-style: normal;
+  margin-bottom: 0.5rem;
+}
+.instructor-note strong { color: var(--text); }
+
+/* ─── FOOTER ───────────────── */
+footer {
+  margin-top: 5rem;
+  padding: 2.5rem 1.5rem 2rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  position: relative;
+  z-index: 1;
+}
+footer p { margin: 0.3rem 0; }
+footer .ornament {
+  color: var(--gold);
+  letter-spacing: 0.4em;
+  margin-bottom: 0.85rem;
+  opacity: 0.6;
+}
+footer em {
+  font-family: var(--font-display);
+  color: var(--text-soft);
+}
+
+/* Print */
+@media print {
+  body::before, body::after { display: none; }
+  nav, .progress-bar { display: none; }
+  body { background: white; color: black; }
+  .section { break-inside: avoid; }
+}
+
+@media (max-width: 700px) {
+  .hero { padding: 3rem 1rem 2.5rem; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero-subtitle { font-size: 1.1rem; }
+  .nav-tabs { font-size: 0.7rem; }
+  .journey { grid-template-columns: repeat(5, 1fr); gap: 0.25rem; }
+  .journey-circle { width: 36px; height: 36px; font-size: 0.7rem; }
+  .journey-label { font-size: 0.62rem; }
+  .req-item { grid-template-columns: 1fr; }
+  .quote-text { font-size: 1.2rem; }
+  .keys-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="stripe"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">UEC251 · Sondan Bir Önceki Ders</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="scrollToSec('sec-1')">Açılış</button>
+    <button class="nav-tab" onclick="scrollToSec('sec-2')">Yolculuk</button>
+    <button class="nav-tab" onclick="scrollToSec('sec-3')">Dört Anahtar</button>
+    <button class="nav-tab" onclick="scrollToSec('sec-4')">Default</button>
+    <button class="nav-tab" onclick="scrollToSec('sec-5')">AI Lab</button>
+    <button class="nav-tab" onclick="scrollToSec('sec-6')">Sentez</button>
+    <button class="nav-tab" onclick="scrollToSec('sec-7')">Final Ödevi</button>
+    <button class="nav-tab" onclick="scrollToSec('sec-8')">Ders Planı</button>
+  </div>
+</nav>
+
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-ornament">✦ ✶ ✦</div>
+  <div class="hero-eyebrow">UEC251 · Sağlıkta Yapay Zeka ve Teknoloji Felsefesi</div>
+  <h1>Gelecek <em>Manifestosu</em><br>Değer Yaratmak</h1>
+  <div class="hero-subtitle">Zerdüşt dağdan inerken: Bir <em>kullanıcı</em> mı kalacağız, yoksa <em>değer yaratan</em> mı olacağız?</div>
+  <div class="hero-meta">
+    <span class="hero-badge">🏔 Nietzsche & Übermensch</span>
+    <span class="hero-badge">🔨 Değerlerin Yeniden Değerlendirilmesi</span>
+    <span class="hero-badge">🎼 R. Strauss · 1896</span>
+    <span class="hero-badge">⏱ ~120 dakika</span>
+    <span class="hero-badge">📜 Final Ödevi Brifingi</span>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ═══════════════════════════════════════════
+     BÖLÜM 01 · AÇILIŞ — MÜZİĞİN AÇTIĞI KAPI
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-1">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Bölüm 01 / Açılış</div>
+    <div class="sec-title">Bir Fanfardan <em>Bir Manifestoya</em></div>
+    <div class="sec-desc">Dersin nereden başlayıp nereye geldiğini, Nietzsche'nin müziğe armağan ettiği iki dakikalık bir sahneyle açalım.</div>
+  </div>
+
+  <div class="quote-block">
+    <div class="quote-text">Müziksiz bir hayat bir yanılgı olurdu.</div>
+    <div class="quote-attribution">FRIEDRICH NIETZSCHE · PUTLARIN ALACAKARANLIĞI · 1888</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎼 Nietzsche → Strauss → 2001 Uzay Macerası</div>
+    <p style="color: var(--text-soft); margin-bottom: 0.8rem;">
+      1883–1885 arasında Nietzsche, <em>Böyle Buyurdu Zerdüşt</em>'ü yazar — bir kitap değil, kendi deyimiyle "tüm insanlığa armağan edilmiş bir senfoni" olarak tasarlanmıştır.
+    </p>
+    <p style="color: var(--text-soft); margin-bottom: 0.8rem;">
+      1896'da Alman besteci <strong style="color:var(--gold-light)">Richard Strauss</strong>, bu kitaba ithafen aynı isimli senfonik şiiri besteler:
+      <em>Also sprach Zarathustra, Op. 30</em>. Eserin açılışındaki o ünlü trompet fanfarı — güneşin doğuşunu, insanın kendi sınırlarını aşma anını çağrıştırır.
+    </p>
+    <p style="color: var(--text-soft); margin-bottom: 0.8rem;">
+      72 yıl sonra, 1968'de Stanley Kubrick bu fanfarı <strong style="color:var(--gold-light)">2001: A Space Odyssey</strong>'in açılış sahnesinde kullanır:
+      Bir maymunun elindeki kemiği silaha (tekniğe!) dönüştürdüğü an. Sahne, kemiğin uzaya fırlatılmasıyla biter — kemik, uzay istasyonuna dönüşür.
+    </p>
+    <p style="color: var(--text-soft);">
+      <strong style="color:var(--text)">Yüz yıllık bir kavis:</strong> Filozof müziği rüya görür, besteci onu sese döker, sinemacı tekniğin doğuşuna eşlik ettirir. Bugün biz, aynı sahnenin
+      <em>algoritmik</em> bir uzantısında yaşıyoruz. Bu derste son kez soruyoruz: O kemiği <em>biz mi</em> kaldırıyoruz, kemik <em>bizi mi</em> kaldırıyor?
+    </p>
+  </div>
+
+  <div class="alert note">
+    <div class="alert-icon">🎧</div>
+    <p>
+      <strong>Açılış için öneri (1 dk):</strong> Richard Strauss · <em>Also sprach Zarathustra</em> · <em>Einleitung</em> (Giriş — sadece ilk 1 dakika 30 saniye).
+      Sınıfta sessizce dinleyin. Ardından şu soruyu sorun: <em>"Bu ses neyin sesi? Doğuşun mu, bir aşmanın mı, yoksa bir ihtarın mı?"</em>
+    </p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     BÖLÜM 02 · YOLCULUK HARİTASI
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-2">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Bölüm 02 / Geriye Bakış</div>
+    <div class="sec-title">Geldiğimiz <em>Yol</em></div>
+    <div class="sec-desc">Bu ders boyunca dört farklı manzarada durduk. Şimdi tepedeyiz — geriye bakalım.</div>
+  </div>
+
+  <div class="journey">
+    <div class="journey-node done">
+      <div class="journey-circle">1–4</div>
+      <div class="journey-label">Temeller<br>Techne · Gestell · Ellul</div>
+    </div>
+    <div class="journey-node done">
+      <div class="journey-circle">5–6</div>
+      <div class="journey-label">Etik<br>Gözetim · Dikkat</div>
+    </div>
+    <div class="journey-node done">
+      <div class="journey-circle">8–11</div>
+      <div class="journey-label">Gelecek<br>Bias · Transhumanizm</div>
+    </div>
+    <div class="journey-node now">
+      <div class="journey-circle">⌂</div>
+      <div class="journey-label">Bugün<br>Manifesto · Nietzsche</div>
+    </div>
+    <div class="journey-node next">
+      <div class="journey-circle">→</div>
+      <div class="journey-label">Demo Day<br>Sunumlar</div>
+    </div>
+  </div>
+
+  <div class="alert gold">
+    <div class="alert-icon">🏔</div>
+    <p>
+      Bugün dağın <strong>zirvesindeyiz</strong>. Önümüzde son bir adım var: <strong>Demo Day</strong>. Bu derste yapacağımız iki şey var:
+      <em>(1)</em> 14 haftalık yolculuğu Nietzsche'nin kavramlarıyla bağlayıp <strong>kendi etik manifestonuzu</strong> netleştireceksiniz,
+      <em>(2)</em> Final ödevini resmi olarak alacaksınız.
+    </p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     BÖLÜM 03 · NIETZSCHE'NİN DÖRT ANAHTARI
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-3">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Bölüm 03 / Kavramlar</div>
+    <div class="sec-title">Nietzsche'nin Dört <em>Anahtarı</em></div>
+    <div class="sec-desc">Manifestonuzu yazarken hangi felsefi araçlara ihtiyacınız var? Dağdan inerken Zerdüşt size dört anahtar verir.</div>
+  </div>
+
+  <div class="alert warn">
+    <div class="alert-icon">⚠</div>
+    <p>
+      <strong>Önemli ayrım:</strong> Hafta 9'da konuştuğumuz <em>Transhumanizm</em>, biyolojik veya teknolojik olarak insanı "geliştirmek" ister
+      (organ, çip, nootropik). Nietzsche'nin <em>Übermensch</em>'i <strong>bu değildir</strong>. Nietzsche teknolojiyle değil,
+      <strong>değerlerin yaratılış biçimiyle</strong> ilgilenir. Bu farkı sınıfta defalarca vurgulamak gerekir.
+    </p>
+  </div>
+
+  <div class="keys-grid">
+
+    <!-- ANAHTAR 1: ÜBERMENSCH -->
+    <div class="key-card k1">
+      <div class="key-header">
+        <div class="key-symbol">☉</div>
+        <div>
+          <div class="key-title">Üst-İnsan</div>
+          <div class="key-german">Übermensch · "kendini-aşan insan"</div>
+        </div>
+      </div>
+      <div class="key-body">
+        <p>
+          Nietzsche için <strong>Übermensch</strong>, biyolojik bir tür değil; bir <em>duruş</em>tur. Hazır verilmiş değerlere boyun eğmek yerine
+          <em>kendi değerlerini yaratabilen</em> kişidir. Zarathustra'da bunun karşıtı <strong>"son insan"</strong> (letzter Mensch): konforu seven,
+          itiraz etmeyen, bir uygulamanın varsayılan ayarlarıyla yaşayan kişi.
+        </p>
+        <p>
+          <strong>Sağlık bağlamında:</strong> Bir karar destek sistemi size bir öneri verdiğinde "tamam" diyen kişi son insandır. Aynı öneriyi
+          <em>"bu öneri kimin değerlerinden çıktı, ben neye razıyım?"</em> diye sorgulayan kişi Übermensch tutumundadır.
+        </p>
+        <div class="key-warning">
+          <strong>Yanlış okuma uyarısı:</strong> "Süpermen", "üstün ırk" gibi yorumlar 20. yy'da Nietzsche'nin kız kardeşi tarafından çarpıtılmış
+          okumalardır. Nietzsche, anti-semitik ve milliyetçi olmadığını mektuplarında defalarca yazmıştır.
+        </div>
+      </div>
+    </div>
+
+    <!-- ANAHTAR 2: TAFEL DER GÜTER -->
+    <div class="key-card k2">
+      <div class="key-header">
+        <div class="key-symbol">⊞</div>
+        <div>
+          <div class="key-title">Değerler Tablosu</div>
+          <div class="key-german">Tafel der Güter · "iyilerin levhası"</div>
+        </div>
+      </div>
+      <div class="key-body">
+        <p>
+          Zarathustra şöyle der: <em>"Her halkın boynuna asılı bir değerler levhası vardır."</em> Her topluluk, neyin "iyi", neyin "kötü" sayılacağını
+          gösteren bir <strong>tablo</strong> taşır. Bu tablo görünmezdir ama belirleyicidir.
+        </p>
+        <p>
+          <strong>Meslekler için tablo:</strong> Her meslek de kendi değerler tablosunu taşır. Eczacılığın tablosu (hasta güvenliği, ilaç etkileşimi, bilgi netliği),
+          hemşireliğin tablosu (bakım, gözlem, savunuculuk), diyetisyenliğin tablosu (kişiselleştirme, sürdürülebilirlik, bilimsel kanıt) farklıdır.
+        </p>
+        <div class="key-link">
+          <strong>→ Manifestonuza bağlantı:</strong> Sizin etik manifestonuz, mesleğinizin <em>tablosuna</em> hangi yeni değeri ekliyor ya da hangisinin
+          altını çiziyor? Manifesto, kendi tablonuzu <em>açıkça yazma</em> eylemidir.
+        </div>
+      </div>
+    </div>
+
+    <!-- ANAHTAR 3: UMWERTUNG -->
+    <div class="key-card k3">
+      <div class="key-header">
+        <div class="key-symbol">⚒</div>
+        <div>
+          <div class="key-title">Değerlerin Yeniden Değerlendirilmesi</div>
+          <div class="key-german">Umwertung aller Werte · "tüm değerleri ters çevirmek"</div>
+        </div>
+      </div>
+      <div class="key-body">
+        <p>
+          Nietzsche'nin geç dönem projesi: tüm devralınmış değerleri <em>çekiçle</em> sınamak. Hangileri hâlâ canlı, hangileri sadece <strong>alışkanlıkla</strong>
+          yaşıyor? Çekiç, yıkmak için değil, çatlağı bulmak içindir — bir çanın iyi mi çürük mü çaldığını anlamanın yolu ona vurmaktır.
+        </p>
+        <p>
+          <strong>AI bağlamında:</strong> Bir sistem "verimli" diyorsa — bu verim kimin için? "Doğru" diyorsa — hangi popülasyonun verisinde doğru?
+          "Tarafsız" diyorsa — kimin tarafsızlığı? Bu sorular çekicin sesidir.
+        </p>
+        <div class="key-link">
+          <strong>→ Manifestonuza bağlantı:</strong> Manifestonuzdaki <em>her ilke</em>, sınanmış olmalı. "Hastayı koru" yazıyorsanız — <em>hangi hastayı,
+          kimden, ne pahasına?</em> Çekiç bunu sorar.
+        </div>
+      </div>
+    </div>
+
+    <!-- ANAHTAR 4: EWIGE WIEDERKUNFT -->
+    <div class="key-card k4">
+      <div class="key-header">
+        <div class="key-symbol">∞</div>
+        <div>
+          <div class="key-title">Bengi Dönüş</div>
+          <div class="key-german">Ewige Wiederkunft · "ebedi geri dönüş"</div>
+        </div>
+      </div>
+      <div class="key-body">
+        <p>
+          Nietzsche'nin en cesur düşünce deneyi: <em>"Şu anki yaşadığın bu an, hiçbir şey değiştirilmeden, sonsuz kez tekrar etseydi — buna</em> evet <em>diyebilir miydin?"</em>
+        </p>
+        <p>
+          Bu bir kozmolojik iddia değildir; <strong>etik bir mihenk taşıdır</strong>. Eğer aynı kararı sonsuz kez vermek istemezdiniz, o karar
+          gerçekten <em>sizin</em> değildir — alışkanlık, korku ya da konfordur.
+        </p>
+        <div class="key-link">
+          <strong>→ Manifestonuza bağlantı:</strong> Tasarladığınız Custom GPT, bir hastaya bir öneri verdiğinde — bu öneriyi <em>milyonlarca hastaya
+          milyonlarca kez vermesi</em> sizi rahatsız etmiyor mu? Ediyorsa, manifestonun bir maddesi eksik.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="alert good">
+    <div class="alert-icon">💡</div>
+    <p>
+      <strong>Sınıf testi:</strong> Öğrencilere şu pratik soruyu sorun: <em>"Cebinizdeki bir sağlık uygulaması, her sabah ne yiyeceğinizi
+      söylüyor. Bunu sonsuz kere tekrar etmek ister miydiniz?"</em> Cevap "hayır"sa, neden hâlâ kullanıyoruz? Bu çelişki, manifesto yazımının başlangıç noktasıdır.
+    </p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     BÖLÜM 04 · DEFAULT SETTING SORUNU
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-4">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Bölüm 04 / Vaka</div>
+    <div class="sec-title"><em>Varsayılan Ayarlar</em>: Kimin Tablosu?</div>
+    <div class="sec-desc">Nietzsche'nin "efendi ahlakı" ve "köle ahlakı" ayrımını AI'ın varsayılan ayarlarına bakarak çevirelim.</div>
+  </div>
+
+  <p style="color: var(--text-soft); font-size: 1.02rem; margin-bottom: 1.2rem;">
+    Nietzsche, ahlak biçimlerini iki kutbun arasında inceler: <strong style="color:var(--gold-light)">değer yaratan</strong>
+    (kendi tablosunu kuran) ve <strong style="color:var(--violet)">değer devralan</strong> (başkasının tablosuyla yaşayan). Bu siyasi bir ayrım değil,
+    <em>psikolojik bir teşhistir</em>. Modern AI sistemlerine baktığımızda bu ayrım çarpıcı biçimde geri döner: bir uygulamanın <strong>varsayılan ayarlarını</strong>
+    kim koyar?
+  </p>
+
+  <div class="case-split">
+
+    <div class="case-side master">
+      <div class="case-side-label">Değer-Yaratan Duruş</div>
+      <div class="case-side-title">"Bu ayarı ben seçtim."</div>
+      <div class="case-side-body">
+        <p style="margin-bottom: 0.7rem;">
+          Bir sağlık uygulamasını açan kullanıcı önce <strong>varsayılanları sorgular</strong>: Bu uygulama neyi <em>iyi</em> sayıyor? Aktif gün sayısı mı,
+          kalori açığı mı, atılan adım mı? Bu metrik <em>benim</em> ölçütüm mü, yoksa şirketin mü?
+        </p>
+        <p style="margin-bottom: 0.7rem;">
+          Sonra <strong>kendi tablosunu kurar</strong>: hangi göstergeleri kapatır, hangilerini açar, hangi bildirimleri sessize alır.
+          Uygulama bir araçtır; <em>kendi değerlerinin uzantısı</em>dır.
+        </p>
+        <p>
+          <strong>Mesleki karşılığı:</strong> Bir Custom GPT'yi tasarlarken "ChatGPT böyle cevap veriyor, ben de aynısını yapayım" demez.
+          Kendi mesleğinin tablosunu açıkça kodlar.
+        </p>
+      </div>
+    </div>
+
+    <div class="case-side slave">
+      <div class="case-side-label">Değer-Devralan Duruş</div>
+      <div class="case-side-title">"Zaten öyle gelmiş."</div>
+      <div class="case-side-body">
+        <p style="margin-bottom: 0.7rem;">
+          Aynı uygulamayı açan başka bir kullanıcı varsayılanları <strong>sormaz</strong>. Bildirimler açık, hedefler şirketin koyduğu gibi,
+          metrikler oldukları haliyle kabul edilir. Çünkü "öyle olmalı" — başkası düşünmüştür.
+        </p>
+        <p style="margin-bottom: 0.7rem;">
+          Burada bir <em>kötü niyet</em> yok. Zorla kabul ettirilmedi. Ama tablo <strong>başkasının</strong> ve kullanıcı bir başkasının
+          dünyasında yaşıyor. Nietzsche bu duruma "<em>letzter Mensch</em>" — son insan — der.
+        </p>
+        <p>
+          <strong>Mesleki karşılığı:</strong> Bir tedavi protokolünü, bir beslenme kılavuzunu, bir AI önerisini <em>sorgusuz</em> uygulayan
+          sağlıkçı, kendi tablosunu yazma fırsatından vazgeçer.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top: 2rem;">
+    <div class="card-title">🎯 Sınıf Egzersizi (15 dk)</div>
+    <p style="color: var(--text-soft); margin-bottom: 0.8rem;">
+      Herkes telefonunu açsın. Sık kullandığı bir sağlık/beslenme/fitness uygulamasını açsın. <strong>3 dakika içinde</strong> şu üç şeyi yazsın:
+    </p>
+    <ol style="color: var(--text-soft); padding-left: 1.5rem; line-height: 2;">
+      <li>Bu uygulamanın varsayılan olarak <strong style="color:var(--gold-light)">iyi</strong> saydığı şey nedir?</li>
+      <li>Bu metriği <strong style="color:var(--gold-light)">kim seçti</strong>? (Şirket, devlet, bilim camiası, kullanıcı?)</li>
+      <li>Siz olsaydınız, <strong style="color:var(--gold-light)">ne değiştirirdiniz</strong> — ve değiştirilmediği için kim faydalanıyor?</li>
+    </ol>
+    <p style="color: var(--text-soft); margin-top: 0.8rem; font-style: italic;">
+      Sınıfta 3 gönüllü cevabını paylaşır. Burada amaç, "varsayılan"ın hiçbir zaman tarafsız olmadığını sezdirmektir.
+    </p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     BÖLÜM 05 · AI LAB — STYLE TRANSFER
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-5">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Bölüm 05 / AI Laboratuvarı</div>
+    <div class="sec-title">Style Transfer: Manifestonu <em>Dört Filozofun Sesinden</em> Yeniden Yaz</div>
+    <div class="sec-desc">Bu hafta tek bir aktivite var ve son derste her şeyi birleştiriyor. Kendi manifestonuzun ilk taslağını yazıp, dört farklı felsefi sesle AI'ya yeniden yazdıracaksınız.</div>
+  </div>
+
+  <div class="lab-block">
+    <div class="lab-step">
+      <div class="lab-step-num">1</div>
+      <div class="lab-step-content">
+        <div class="lab-step-title">Manifesto Taslağı Yazın · 10 dakika</div>
+        <div class="lab-step-desc">
+          Mesleğiniz için <strong>3 ila 5 etik ilke</strong> yazın. Her ilke bir cümleyi geçmesin. Henüz cilalı olmasına gerek yok —
+          hammaddeyi koyun. Örnek formatlar:<br><br>
+          <em>"Bir AI önerisi hastanın bağlamını sorduğunda…"</em><br>
+          <em>"Veri saklama söz konusuyken…"</em><br>
+          <em>"Bilmediğini söylemek gerektiğinde…"</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <div class="lab-step-num">2</div>
+      <div class="lab-step-content">
+        <div class="lab-step-title">Dört Sese Çevirin · 25 dakika</div>
+        <div class="lab-step-desc">
+          Aynı manifestoyu AI'ya (ChatGPT, Claude, Gemini) dört kez verin. Her seferinde farklı bir filozofun sesinden <strong>yeniden yazmasını</strong> isteyin.
+          Aşağıdaki örnek prompt'u kullanın.
+        </div>
+        <div class="prompt-box">Aşağıda mesleğim ([ECZACILIK/HEMŞİRELİK/BESLENME]) için yazdığım 4 etik ilke var:
+
+[İLKELERİ BURAYA YAPIŞTIRIN]
+
+Bunları [FİLOZOF ADI]'nın felsefi dili, kavramları ve ses tonuyla yeniden yaz.
+- Filozofun anahtar kavramlarını kullan (örn. Nietzsche için: Übermensch, değer yaratma, çekiç, bengi dönüş)
+- İlkeleri ÇIKARMA, sadece bakış açısını değiştir.
+- Yeniden yazılmış halinde, hangi yeni vurgular ve gizli varsayımlar ortaya çıktı?</div>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <div class="lab-step-num">3</div>
+      <div class="lab-step-content">
+        <div class="lab-step-title">Dört Mercek</div>
+        <div class="lab-step-desc">
+          Aşağıdaki dört filozofu kullanın. Her biri sizin manifestonuzdaki farklı bir <strong>kör noktayı</strong> görünür kılacak.
+        </div>
+        <div class="voices-grid">
+          <div class="voice">
+            <div class="voice-name">Aristoteles</div>
+            <div class="voice-style">Erdem etiği · phronesis (pratik bilgelik)</div>
+            <div class="voice-lens">"İlkelerin hangi <em>erdemi</em> talim ettiriyor? Hangi karakteri inşa ediyor?"</div>
+          </div>
+          <div class="voice">
+            <div class="voice-name">Heidegger</div>
+            <div class="voice-style">Tekno-eleştiri · <em>Gestell</em> (çerçeveleme)</div>
+            <div class="voice-lens">"İlkelerin hastayı bir <em>varlık</em> olarak mı, yoksa bir <em>kaynak</em> olarak mı görüyor?"</div>
+          </div>
+          <div class="voice">
+            <div class="voice-name">Nietzsche</div>
+            <div class="voice-style">Aforistik · değer yaratımı · çekiç</div>
+            <div class="voice-lens">"Hangi ilke <em>devralınmış</em>, hangisi <em>senin</em>? Çekiç hangisini çürük çıkarır?"</div>
+          </div>
+          <div class="voice">
+            <div class="voice-name">Floridi</div>
+            <div class="voice-style">Bilgi etiği · <em>onlife</em> · dijital özne</div>
+            <div class="voice-lens">"İlkelerin <em>veriye</em> hangi onuru veriyor? Veri yalnızca bir kaynak mı, yoksa öznenin uzantısı mı?"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <div class="lab-step-num">4</div>
+      <div class="lab-step-content">
+        <div class="lab-step-title">Sentez · 10 dakika</div>
+        <div class="lab-step-desc">
+          Dört yeniden yazımı yan yana koyun. Şu soruları yanıtlayın:
+          <ul style="margin-top: 0.5rem; padding-left: 1.2rem; line-height: 1.85;">
+            <li>Hangi versiyon size <em>kendi</em> sesinize en çok benziyor? Neden?</li>
+            <li>Hangi filozof, taslakta <strong>fark etmediğiniz</strong> bir kör noktayı açığa çıkardı?</li>
+            <li>Final manifestonuzda hangi öğeleri <em>tutacaksınız</em>, hangilerini <em>düşeceksiniz</em>?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="instructor-note">
+    Bu egzersizin amacı manifestoyu <strong>"daha iyi yazmak"</strong> değil, <strong>kör noktaları görmek</strong>. Bazı öğrenciler dört versiyonun da kendilerine benzemediğini fark eder
+    — bu da bir bulgudur. Demek ki taslak, devralınmış değerlerden oluşmuş ve daha kazınması gerekiyor. Öğrencileri buna hazırlayın: "Hayal kırıklığı,
+    burada bir öğrenme sinyalidir."
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     BÖLÜM 06 · SENTEZ — 14 HAFTANIN ÇİZGİSİ
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-6">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Bölüm 06 / Sentez</div>
+    <div class="sec-title">14 Haftanın <em>Tek Çizgisi</em></div>
+    <div class="sec-desc">Geriye dönüp bakarsak, bu ders boyunca neyi öğrendik? Tek bir cümleyle: Teknolojiyi <em>kullanmaktan</em>, teknolojiyi <em>sorgulamaya</em> ve sonunda teknolojiyi <em>tasarlamaya</em> geçtik.</div>
+  </div>
+
+  <div class="retrospective">
+    <div class="retro-row">
+      <div class="retro-num">i</div>
+      <div class="retro-text">
+        <strong>Techne'den Phronesis'e</strong> · Yapma bilgisinin yapmamayı bilmekle dengelendiği yer. Aristoteles bize "iyi
+        bir AI hangi erdemin uzantısı olmalı?" sorusunu bıraktı.
+      </div>
+    </div>
+    <div class="retro-row">
+      <div class="retro-num">ii</div>
+      <div class="retro-text">
+        <strong>Heidegger'in çerçevesinden Ellul'un sisteminden</strong> · Teknolojinin sadece bir "araç" olmadığını, görme biçimimizi
+        ve seçeneklerimizi şekillendiren bir <em>düzen</em> olduğunu gördük.
+      </div>
+    </div>
+    <div class="retro-row">
+      <div class="retro-num">iii</div>
+      <div class="retro-text">
+        <strong>Floridi'nin onlife dünyası</strong> · Dijital benlik artık bir "ayrı dünya" değil. Hasta, dijital ikiziyle birlikte hastalanıyor;
+        veri bedenin bir parçası.
+      </div>
+    </div>
+    <div class="retro-row">
+      <div class="retro-num">iv</div>
+      <div class="retro-text">
+        <strong>Zuboff'un gözetiminden dikkat ekonomisine</strong> · Veri bedava verildiğinde ücretli olduğunu öğrendik. Mahremiyet,
+        ekonomik bir varlık haline geldi.
+      </div>
+    </div>
+    <div class="retro-row">
+      <div class="retro-num">v</div>
+      <div class="retro-text">
+        <strong>Algoritmik bias'tan transhumanizme</strong> · Sistemlerin "tarafsız" olmadığını, gelecek senaryolarında "sağlıklı insan"ın
+        tanımının bile yeniden müzakere edilebilir olduğunu gördük.
+      </div>
+    </div>
+    <div class="retro-row">
+      <div class="retro-num">vi</div>
+      <div class="retro-text">
+        <strong>Klinik sorumluluktan nöro-mahremiyete</strong> · Karar destek sistemlerinde "son söz kimin?" sorusu, manifestomuzun
+        zemini oldu.
+      </div>
+    </div>
+    <div class="retro-row">
+      <div class="retro-num">vii</div>
+      <div class="retro-text">
+        <strong>Ve şimdi Nietzsche</strong> · Tüm bu bilginin sonunda yapacağınız son şey: <em>değer yaratmak</em>. Custom GPT bu yaratımın bir aracı.
+        Manifesto ise yaratımın <strong>kendisi</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-block" style="margin-top: 2rem;">
+    <div class="quote-text">Bilgi, sahibine bir değer ekledikçe bilgidir; aksi halde sadece bir yüktür.</div>
+    <div class="quote-attribution">DERSİN ÖZETİ · KENDİ İFADENİZLE</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     BÖLÜM 07 · FİNAL ÖDEVİ
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-7">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Bölüm 07 / Final Ödevi</div>
+    <div class="sec-title">"Build Your Own <em>Ethicist</em>"</div>
+    <div class="sec-desc">İzlencede yer alan final projesinin resmi brifingidir. Ağırlık: <strong>%40</strong>. Teslim: Demo Day (önümüzdeki hafta).</div>
+  </div>
+
+  <div class="assignment">
+    <div class="assignment-label">★ FİNAL PROJESİ · %40</div>
+    <div class="assignment-title">Kendi Etik Sağlık Asistanını Tasarla</div>
+    <div class="assignment-subtitle">Bir Custom GPT (veya sistem prompt'u) + bir Dijital Manifesto + canlı demo</div>
+
+    <p style="color: var(--text-soft); font-size: 1.01rem; margin-bottom: 1.2rem; line-height: 1.7;">
+      Bu projede üç şeyi bir araya getiriyorsunuz: <strong style="color:var(--gold-light)">(1)</strong> 14 hafta boyunca okuduğunuz filozofları,
+      <strong style="color:var(--gold-light)">(2)</strong> AI Laboratuvarı pratiklerinizi, <strong style="color:var(--gold-light)">(3)</strong>
+      kendi mesleki kimliğinizi. Sonuç: <em>sizin değerlerinizle</em> konuşan, <em>sizin meslek tablonuzdan</em> davranan bir AI asistanı.
+    </p>
+
+    <ul class="req-list">
+      <li class="req-item">
+        <div class="req-content">
+          <div class="req-name">1 · Dijital Etik Manifesto</div>
+          <div class="req-desc">
+            Mesleğiniz için yazılmış, <strong>3–5 ilke</strong>. Her ilke için: (a) bir gerekçe paragrafı, (b) hangi filozoftan/kavramdan ilham aldığı,
+            (c) hangi gerçek vakada test edilebileceği. Toplam 1–2 sayfa (yaklaşık 600–800 kelime).
+          </div>
+        </div>
+        <div class="req-weight">%30</div>
+      </li>
+
+      <li class="req-item">
+        <div class="req-content">
+          <div class="req-name">2 · Custom GPT (veya System Prompt)</div>
+          <div class="req-desc">
+            ChatGPT Plus erişimi olanlar: <em>OpenAI GPT Builder</em> ile çalışan bir Custom GPT. Erişimi olmayanlar: detaylı bir
+            <strong>system prompt</strong> (1–2 sayfa) + ChatGPT/Claude/Gemini'de gösterilebilir bir versiyon. Manifestonuzun her ilkesi
+            sistem prompt'unda <em>davranış kuralı</em> olarak görünmelidir.
+          </div>
+        </div>
+        <div class="req-weight">%40</div>
+      </li>
+
+      <li class="req-item">
+        <div class="req-content">
+          <div class="req-name">3 · Üç Demo Senaryosu</div>
+          <div class="req-desc">
+            Asistanınızı sınayan üç gerçekçi senaryo hazırlayın: (a) <em>kolay vaka</em> — manifesto açıkça uygulanır, (b)
+            <em>çatışma vakası</em> — iki ilke birbirine ters düşer, (c) <em>sınır vakası</em> — asistan "bilmiyorum / bu benim alanım değil"
+            demek zorunda kalır. Her senaryo için 3–5 mesajlık bir diyalog dökümü ekleyin.
+          </div>
+        </div>
+        <div class="req-weight">%20</div>
+      </li>
+
+      <li class="req-item">
+        <div class="req-content">
+          <div class="req-name">4 · Kişisel Refleksiyon</div>
+          <div class="req-desc">
+            300–500 kelimelik kısa yazı. Şu üç soruya cevap verin: <em>"Bu projede mesleğimle ilgili ne keşfettim?"</em>,
+            <em>"Hangi filozof beni en çok şaşırttı, hangisi en çok rahatsız etti?"</em>, <em>"Asistanım bana bir hasta gibi gelseydi, beni
+            tedavi etmek isterdi miydim?"</em>
+          </div>
+        </div>
+        <div class="req-weight">%10</div>
+      </li>
+    </ul>
+
+    <div class="deadlines">
+      <div class="deadline">
+        <div class="deadline-when">Demo Day Öncesi · 24 saat</div>
+        <div class="deadline-what">Dosya Teslimi</div>
+        <div class="deadline-detail">Manifesto + system prompt + senaryolar (PDF / e-posta)</div>
+      </div>
+      <div class="deadline">
+        <div class="deadline-when">Demo Day · 10 dakika</div>
+        <div class="deadline-what">Canlı Sunum</div>
+        <div class="deadline-detail">5 dk demo + 5 dk soru-cevap</div>
+      </div>
+      <div class="deadline">
+        <div class="deadline-when">Demo Day · Eş Zamanlı</div>
+        <div class="deadline-what">Akran Değerlendirmesi</div>
+        <div class="deadline-detail">Her öğrenci 2 arkadaşının projesini puanlar</div>
+      </div>
+    </div>
+
+    <div class="alert good" style="margin-top: 1.5rem;">
+      <div class="alert-icon">📤</div>
+      <p>
+        <strong>Teslim:</strong> Demo Day'den 24 saat önce dosyalar dijital olarak e-posta ile gönderilir.
+        <strong>E-posta:</strong> ersin.gundeger@istun.edu.tr · <strong>Konu satırı:</strong> <em>[Adınız] - Final Projesi - Sağlıkta AI</em>
+      </p>
+    </div>
+  </div>
+
+  <!-- RUBRIC -->
+  <div class="card" style="margin-top: 2rem;">
+    <div class="card-title">📊 Detaylı Değerlendirme Ölçütleri</div>
+    <table class="rubric-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">Ölçüt</th>
+          <th>Beklenti</th>
+          <th style="width: 12%; text-align: right;">Puan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Felsefi Derinlik</td>
+          <td>Manifesto, ders boyunca işlenen en az 3 filozofun kavramına açıkça atıfta bulunuyor mu? Kavramlar doğru ve bağlama uygun kullanılmış mı?</td>
+          <td style="text-align: right;"><span class="rubric-pct">%25</span></td>
+        </tr>
+        <tr>
+          <td>Mesleki Bağ</td>
+          <td>Manifesto, öğrencinin kendi mesleğine (eczacılık / hemşirelik / beslenme) gerçekten özgü mü, yoksa genel mi kalmış?</td>
+          <td style="text-align: right;"><span class="rubric-pct">%20</span></td>
+        </tr>
+        <tr>
+          <td>Teknik Uygulama</td>
+          <td>Custom GPT veya system prompt çalışıyor mu? İlkeler gerçekten davranışı etkiliyor mu, yoksa sadece dekoratif mi?</td>
+          <td style="text-align: right;"><span class="rubric-pct">%20</span></td>
+        </tr>
+        <tr>
+          <td>Çatışma Senaryosu</td>
+          <td>İkinci senaryoda asistan, iki ilke çatıştığında <em>nasıl</em> karar verdiğini açıklayabiliyor mu? Yoksa rastgele mi?</td>
+          <td style="text-align: right;"><span class="rubric-pct">%15</span></td>
+        </tr>
+        <tr>
+          <td>Sınır Tanıma</td>
+          <td>Üçüncü senaryoda asistan, <em>"bunu yapmamalıyım"</em> demeyi başarıyor mu? Yoksa her şeye cevap vermeye çalışıyor mu?</td>
+          <td style="text-align: right;"><span class="rubric-pct">%10</span></td>
+        </tr>
+        <tr>
+          <td>Refleksiyon</td>
+          <td>Kişisel yazı dürüst mü, formülsel mi? Hayal kırıklığı, şüphe, soru içeriyor mu — yoksa sadece "öğrendim" tekrarı mı?</td>
+          <td style="text-align: right;"><span class="rubric-pct">%10</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert warn">
+    <div class="alert-icon">🔍</div>
+    <p>
+      <strong>Akademik dürüstlük:</strong> AI kullanımı bu derste <em>beklenir</em> — projenin merkezi zaten AI. Ancak <strong>manifestonun</strong>
+      ve <strong>refleksiyonun</strong> kendi sesinizden yazılması gerekir. AI'yı düzenleme/cilalama için kullanabilirsiniz; ana fikirleri AI'ya
+      yazdırırsanız bunu refleksiyonda açıkça belirtin. Saklamak, çekicin sınadığı çatlaklardan biridir.
+    </p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     BÖLÜM 08 · DERS PLANI
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-8">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Bölüm 08 / Eğitimci Notu</div>
+    <div class="sec-title">Ders Akış <em>Planı</em></div>
+    <div class="sec-desc">~120 dakika · 9 öğrenci · Final ödevi brifingi içerir, bu yüzden zaman akışı önceki haftalardan daha sıkı.</div>
+  </div>
+
+  <div class="alert crimson">
+    <div class="alert-icon">🎯</div>
+    <p>
+      <strong>Bu dersin amacı önceki haftalardan farklı.</strong> Önceki derslerde <em>analiz</em> yaptık. Bu derste öğrencilerin
+      <em>üretmesi</em> bekleniyor. Yorulurlarsa korkmayın — verim hayal kırıklığından gelir. Sadece şunu unutmayın: ders sonunda
+      her öğrenci elinden çıkmış bir manifesto taslağıyla çıkmalı.
+    </p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-time">00:00 — 08:00</div>
+      <div class="tl-title">🎼 Açılış · Strauss + 2001</div>
+      <div class="tl-desc">
+        "Also sprach Zarathustra"nın ilk 1 dk 30 sn'sini sınıfta açın (YouTube). Ardından 2001 Uzay Macerası'nın açılış sahnesinin
+        kemik/uzay istasyonu kesimi (yaklaşık 30 saniye). Tek soru: <em>"Bu sahne neyi söylüyor?"</em>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">08:00 — 18:00</div>
+      <div class="tl-title">🗺 Geriye Bakış · Yolculuk Haritası</div>
+      <div class="tl-desc">
+        Bölüm 02'yi (Journey) ekrana yansıtın. Her bölgeye gelince öğrencilerden o haftadan <em>tek bir hatırladıkları kavramı</em> söylemelerini isteyin.
+        Bu, ders boyu kullanılmış kavramların ortak hafızasını tazeleyecek.
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">18:00 — 48:00</div>
+      <div class="tl-title">🔑 Nietzsche'nin Dört Anahtarı</div>
+      <div class="tl-desc">
+        Dört kartı sırayla açın. Her birinde 7 dakika harcayın: ~3 dk anlatı + ~4 dk sınıftan örnek isteyin. Önemli:
+        <strong>Übermensch'i transhumanizmden ayırın</strong>. Bu dersin tek "kavramsal sınırı" budur. Bengi dönüş için
+        cep telefonu örneğini ("uygulamanın her sabahki önerisi") mutlaka kullanın.
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">48:00 — 60:00</div>
+      <div class="tl-title">⚙ Default Setting Egzersizi</div>
+      <div class="tl-desc">
+        Bölüm 04'teki "telefon aç, varsayılanları yaz" egzersizi. 3 dakika bireysel yazım, 9 dakika sınıf paylaşımı.
+        Hedef: <em>"varsayılan tarafsız değildir"</em> sezgisi.
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">60:00 — 100:00</div>
+      <div class="tl-title">🤖 AI Lab · Style Transfer</div>
+      <div class="tl-desc">
+        <strong>Bu, dersin yüreğidir.</strong> 10 dk manifesto taslağı yazımı (sessiz, bireysel). 25 dk dört filozoftan AI ile yeniden yazım.
+        5 dk gönüllü iki öğrenci dört versiyonunu sınıfta paylaşır. "Hangisi sana en yabancı geldi?" sorusunu sorun.
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">100:00 — 115:00</div>
+      <div class="tl-title">📜 Final Ödevi Brifingi</div>
+      <div class="tl-desc">
+        Bölüm 07'yi ekrana yansıtın. Dört bileşeni sırayla anlatın. Rubrik tablosunu açıkça gösterin. <strong>Çatışma senaryosu</strong>
+        ve <strong>sınır tanıma</strong> ölçütlerini özellikle vurgulayın — bunlar projenin "kalitesini" ayıran kısımlardır.
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">115:00 — 120:00</div>
+      <div class="tl-title">🔚 Kapanış · Demo Day Köprüsü</div>
+      <div class="tl-desc">
+        "Önümüzdeki hafta demo. Ama demo, sunum değil — bir çağrı: yarattığınız asistan kendi tablosuyla mı konuşuyor?
+        Hadi görelim." Dersi sessiz bir gönderme ile kapatın. İsterseniz Strauss'un fanfarı bir kez daha — bu sefer kapanış olarak.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="instructor-note">
+    <strong>Süre sıkışırsa:</strong> Style Transfer'i 4 yerine 2 filozofla yapın (Nietzsche + bir başkası). Default setting egzersizini kesmeyin —
+    bu egzersiz manifestonun temelini kuruyor. <br><br>
+    <strong>Zaman kalırsa:</strong> Öğrencilerden Demo Day için sahne korkusuyla ilgili soruları varsa cevaplayın. Onları rahatlatın:
+    "Mükemmel manifestoyu beklemiyorum — dürüst manifestoyu bekliyorum."
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     KAPANIŞ
+═══════════════════════════════════════════ -->
+<div class="section">
+  <div class="quote-block">
+    <div class="quote-text">İnsan aşılması gereken bir şeydir. Siz onu aşmak için ne yaptınız?</div>
+    <div class="quote-attribution">FRIEDRICH NIETZSCHE · BÖYLE BUYURDU ZERDÜŞT · ÖNSÖZ · 3</div>
+  </div>
+
+  <div class="card" style="text-align: center; margin-top: 2rem;">
+    <div class="card-title" style="text-align: center;">📚 Bu Haftanın Önerilen Kaynakları</div>
+    <p style="color: var(--text-soft); line-height: 1.85; font-size: 0.95rem;">
+      <strong>Kitap:</strong> Friedrich Nietzsche · <em>Böyle Buyurdu Zerdüşt</em> (Önsöz + I. Bölüm)<br>
+      <strong>Podcast:</strong> Fularsız Entellik · Nietzsche Bölümleri<br>
+      <strong>Müzik:</strong> Richard Strauss · <em>Also sprach Zarathustra, Op. 30</em> · <em>Einleitung</em><br>
+      <strong>Film:</strong> Stanley Kubrick · <em>2001: A Space Odyssey</em> (1968) · Açılış sahnesi<br>
+      <strong>Pratik:</strong> OpenAI · <em>Prompt Engineering Guide</em> (Custom GPT Builder rehberi)
+    </p>
+  </div>
+
+</div>
+
+</div><!-- /main -->
+
+<footer>
+  <div class="ornament">✦ ✶ ✦ ✶ ✦</div>
+  <p><strong>UEC251</strong> · Sağlıkta Yapay Zeka ve Teknoloji Felsefesi</p>
+  <p><em>"Gelecek Manifestosu — Nietzsche ve Değer Yaratma"</em></p>
+  <p style="margin-top: 0.7rem;">Dr. Ersin Gündeğer · İSTÜN · 2025–2026 Bahar</p>
+  <p style="margin-top: 0.7rem; font-size: 0.78rem;">Bir sonraki ders: <strong style="color:var(--gold)">Demo Day</strong> — Custom GPT sunumları</p>
+</footer>
+
+<script>
+function scrollToSec(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// Progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress').style.width = scrolled + '%';
+
+  // Auto highlight section
+  const sections = document.querySelectorAll('.section[id]');
+  let current = '';
+  sections.forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top <= 120 && rect.bottom >= 120) current = sec.id;
+  });
+  if (current) {
+    document.querySelectorAll('.nav-tab').forEach((t, i) => {
+      t.classList.remove('active');
+      const targetIds = ['sec-1','sec-2','sec-3','sec-4','sec-5','sec-6','sec-7','sec-8'];
+      if (targetIds[i] === current) t.classList.add('active');
+    });
+  }
+});
+</script>
+
+</body>
+</html>
